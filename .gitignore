@@ -19,7 +19,7 @@ vision.log
 avtest_bridge.*
 
 # Extracted / proprietary game assets
-src/avtool/export/
+src/avtool/export/*.drm/
 Unpacked*/
 Decrypted/
 Dumped_*/
