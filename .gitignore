@@ -1,0 +1,36 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+.build-venv/
+venv/
+
+# Build / packaging outputs
+build/
+dist/
+dist_next/
+*.spec.before_*
+
+# Logs & runtime artifacts
+*.log
+vision.log
+avtest_bridge.*
+
+# Extracted / proprietary game assets
+src/avtool/export/
+Unpacked*/
+Decrypted/
+Dumped_*/
+Extracted_*/
+mods/
+*.tiger
+*.drm
+*.mamodeldata
+
+# Backups & OS files
+_backup_*/
+*.before_*
+.DS_Store
+Thumbs.db

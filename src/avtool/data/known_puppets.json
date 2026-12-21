@@ -1,0 +1,1166 @@
+{
+ "_note": "hero object id -> every DRM holding that hero's costume/appearance tables (game scan with name and alias search, checked 2026-10-22). A new outfit must extend all of them. _table_ids: the resource ids of those tables in each DRM (read only these; any DRM whose listed tables don't check out is scanned in full).",
+ "_heroes": {
+  "2281": "Captain America",
+  "2277": "Hulk",
+  "2280": "Thor",
+  "2276": "Kamala Khan",
+  "2992": "Kate Bishop",
+  "5782": "Black Panther",
+  "5781": "Hawkeye",
+  "21714": "Jane Foster",
+  "9005": "Winter Soldier",
+  "2278": "Iron Man",
+  "2279": "Black Widow",
+  "17204": "Spider-Man"
+ },
+ "_aliases": {
+  "Kamala": [
+   "msmarvel"
+  ],
+  "CaptainAmerica": [
+   "captain",
+   "steve_rogers"
+  ],
+  "KateBishop": [
+   "kate"
+  ],
+  "SpiderMan": [
+   "spiderman",
+   "spidey"
+  ]
+ },
+ "_unsupported": {},
+ "2281": [
+  "av1_cine_costume_captain_america",
+  "av1_puppet_ambient_captain",
+  "av1_puppet_ambient_captain_outpost",
+  "av1_puppet_captain_america",
+  "av1_puppet_captain_america_ada_speech",
+  "av1_puppet_captain_america_modok_hostage",
+  "av1_puppet_mainmenu_captain",
+  "av1_puppet_wcap_captain_america",
+  "av1_ui_puppet_captainamerica",
+  "av1_ui_puppet_endofmission_captainamerica",
+  "av1_ui_puppet_quinjet_captainamerica",
+  "captain_america",
+  "hc_npc_captain_america",
+  "steve_rogers"
+ ],
+ "2277": [
+  "av1_cine_costume_hulk",
+  "av1_puppet_ambient_hulk",
+  "av1_puppet_hulk",
+  "av1_puppet_hulk_chr_everyone",
+  "av1_puppet_hulk_end_010_antenna",
+  "av1_puppet_hulk_end_030_tortakeoff_crash",
+  "av1_puppet_hulk_end_050_beam",
+  "av1_puppet_mainmenu_hulk",
+  "av1_puppet_wcap_hulk",
+  "av1_ui_puppet_endofmission_hulk",
+  "av1_ui_puppet_hulk",
+  "av1_ui_puppet_quinjet_hulk",
+  "hulk",
+  "hybrid_hulk"
+ ],
+ "2280": [
+  "av1_cine_costume_thor",
+  "av1_puppet_ambient_thor",
+  "av1_puppet_ambient_thor_outpost",
+  "av1_puppet_mainmenu_thor",
+  "av1_puppet_thor",
+  "av1_puppet_thor_ggb",
+  "av1_puppet_thor_modok_fight",
+  "av1_puppet_wcap_thor",
+  "av1_puppet_wcap_thor_fake",
+  "av1_ui_puppet_endofmission_thor",
+  "av1_ui_puppet_quinjet_thor",
+  "av1_ui_puppet_thor",
+  "hc_npc_thor",
+  "hybrid_thor",
+  "thor"
+ ],
+ "2276": [
+  "av1_cine_costume_kamala_khan",
+  "av1_puppet_ambient_kamala",
+  "av1_puppet_ambient_kamala_outpost",
+  "av1_puppet_kamala",
+  "av1_puppet_mainmenu_kamala",
+  "av1_puppet_wcap_kamala_khan",
+  "av1_ui_puppet_endofmission_msmarvel",
+  "av1_ui_puppet_msmarvel",
+  "av1_ui_puppet_quinjet_msmarvel",
+  "hc_npc_kamala",
+  "hybrid_kamala",
+  "kamala_khan"
+ ],
+ "2992": [
+  "av1_cine_costume_katebishop",
+  "av1_puppet_ambient_kate_bishop",
+  "av1_puppet_ambient_kate_bishop_outpost",
+  "av1_puppet_kate_bishop",
+  "av1_puppet_mainmenu_katebishop",
+  "av1_puppet_wcap_katebishop",
+  "av1_puppet_wcap_katebishop_noactor",
+  "av1_ui_puppet_hawkeye_katebishop",
+  "av1_ui_puppet_quinjet_hawkeye_katebishop",
+  "hc_npc_kate",
+  "kate_bishop"
+ ],
+ "5782": [
+  "av1_cine_costume_black_panther",
+  "av1_puppet_ambient_black_panther_outpost",
+  "av1_puppet_mainmenu_blackpanther",
+  "av1_puppet_wcap_blackpanther",
+  "av1_ui_puppet_blackpanther",
+  "av1_ui_puppet_quinjet_blackpanther",
+  "black_panther"
+ ],
+ "5781": [
+  "av1_puppet_ambient_hawkeye_outpost",
+  "av1_puppet_hawkeye",
+  "av1_puppet_hawkeye_coma",
+  "av1_puppet_mainmenu_hawkeye",
+  "av1_puppet_wcap_hawkeye",
+  "av1_ui_puppet_endofmission_hawkeye_clintbarton",
+  "av1_ui_puppet_hawkeye_clintbarton",
+  "av1_ui_puppet_quinjet_hawkeye_clintbarton",
+  "hawkeye",
+  "hc_npc_hawkeye"
+ ],
+ "21714": [
+  "av1_puppet_ambient_janefoster_outpost",
+  "av1_puppet_mainmenu_janefoster",
+  "av1_ui_puppet_endofmission_jane_foster",
+  "av1_ui_puppet_jane_foster",
+  "av1_ui_puppet_quinjet_jane_foster",
+  "jane_foster"
+ ],
+ "9005": [
+  "av1_puppet_ambient_wintersoldier_outpost",
+  "av1_puppet_mainmenu_wintersoldier",
+  "av1_puppet_wcap_wintersoldier",
+  "av1_ui_puppet_quinjet_wintersoldier",
+  "av1_ui_puppet_wintersoldier",
+  "winter_soldier"
+ ],
+ "2278": [
+  "av1_cine_costume_ironman",
+  "av1_puppet_ambient_ironman",
+  "av1_puppet_ambient_ironman_end_intro",
+  "av1_puppet_ambient_ironman_outpost",
+  "av1_puppet_ironman",
+  "av1_puppet_ironman_chr_030_iss",
+  "av1_puppet_ironman_chr_030_queenbarnacle_midcut",
+  "av1_puppet_ironman_chr_030_thorintro",
+  "av1_puppet_ironman_modok_fight",
+  "av1_puppet_ironman_space_suit",
+  "av1_puppet_mainmenu_ironman",
+  "av1_puppet_wcap_ironman",
+  "av1_puppet_wcap_ironman_noactor",
+  "av1_ui_puppet_endofmission_ironman",
+  "av1_ui_puppet_ironman",
+  "av1_ui_puppet_ironman_spaceoms",
+  "av1_ui_puppet_quinjet_ironman",
+  "hc_npc_ironman",
+  "hybrid_ironman",
+  "ironman",
+  "ironman_goldenacres",
+  "ironman_space_suit"
+ ],
+ "2279": [
+  "av1_cine_costume_black_widow",
+  "av1_puppet_ambient_black_widow",
+  "av1_puppet_ambient_black_widow_outpost",
+  "av1_puppet_black_widow",
+  "av1_puppet_mainmenu_black_widow",
+  "av1_puppet_wcap_black_widow",
+  "av1_puppet_wcap_black_widow_videocall",
+  "av1_ui_puppet_blackwidow",
+  "av1_ui_puppet_endofmission_blackwidow",
+  "av1_ui_puppet_quinjet_blackwidow",
+  "black_widow",
+  "hc_npc_black_widow"
+ ],
+ "_binding_ids": {
+  "_note": "hero object id -> native component-binding table ids (type 7) per puppet DRM. Same fallback rule as _table_ids: a DRM whose listed ids do not check out is scanned in full. An empty list means the DRM was scanned and holds no such table.",
+  "2277": {
+   "av1_cine_costume_hulk": [
+    1460750
+   ],
+   "av1_puppet_ambient_hulk": [
+    1466733
+   ],
+   "av1_puppet_hulk": [
+    1461616
+   ],
+   "av1_puppet_hulk_chr_everyone": [
+    1966289
+   ],
+   "av1_puppet_hulk_end_010_antenna": [
+    1466320
+   ],
+   "av1_puppet_hulk_end_030_tortakeoff_crash": [
+    1462761
+   ],
+   "av1_puppet_hulk_end_050_beam": [
+    2944626
+   ],
+   "av1_puppet_mainmenu_hulk": [
+    2913054
+   ],
+   "av1_puppet_wcap_hulk": [
+    3334660
+   ],
+   "av1_ui_puppet_endofmission_hulk": [
+    1957484
+   ],
+   "av1_ui_puppet_hulk": [
+    1957582
+   ],
+   "av1_ui_puppet_quinjet_hulk": [
+    1955937
+   ],
+   "hulk": [
+    250315
+   ],
+   "hybrid_hulk": [
+    1460647
+   ]
+  },
+  "2281": {
+   "av1_cine_costume_captain_america": [
+    3904216
+   ],
+   "av1_puppet_ambient_captain": [],
+   "av1_puppet_ambient_captain_outpost": [
+    3878722
+   ],
+   "av1_puppet_captain_america": [
+    3904217
+   ],
+   "av1_puppet_captain_america_ada_speech": [
+    3904218
+   ],
+   "av1_puppet_captain_america_modok_hostage": [
+    3904220
+   ],
+   "av1_puppet_mainmenu_captain": [
+    3810228
+   ],
+   "av1_puppet_wcap_captain_america": [
+    3904219
+   ],
+   "av1_ui_puppet_captainamerica": [
+    1957418
+   ],
+   "av1_ui_puppet_endofmission_captainamerica": [
+    1956781
+   ],
+   "av1_ui_puppet_quinjet_captainamerica": [
+    1957173
+   ],
+   "captain_america": [
+    249546
+   ],
+   "hc_npc_captain_america": [
+    1455884
+   ],
+   "steve_rogers": [
+    1957773
+   ]
+  },
+  "2280": {
+   "av1_cine_costume_thor": [
+    1460570
+   ],
+   "av1_puppet_ambient_thor": [
+    1459935
+   ],
+   "av1_puppet_ambient_thor_outpost": [
+    3799850
+   ],
+   "av1_puppet_mainmenu_thor": [
+    2912766
+   ],
+   "av1_puppet_thor": [
+    1457225
+   ],
+   "av1_puppet_thor_ggb": [
+    2657878
+   ],
+   "av1_puppet_thor_modok_fight": [
+    2892714
+   ],
+   "av1_puppet_wcap_thor": [
+    2990141
+   ],
+   "av1_puppet_wcap_thor_fake": [
+    3881316
+   ],
+   "av1_ui_puppet_endofmission_thor": [
+    1957927
+   ],
+   "av1_ui_puppet_quinjet_thor": [
+    1957913
+   ],
+   "av1_ui_puppet_thor": [
+    1956023
+   ],
+   "hc_npc_thor": [
+    1456297
+   ],
+   "hybrid_thor": [
+    1462303
+   ],
+   "thor": [
+    249300
+   ]
+  },
+  "2276": {
+   "av1_cine_costume_kamala_khan": [
+    1449653
+   ],
+   "av1_puppet_ambient_kamala": [
+    3746080
+   ],
+   "av1_puppet_ambient_kamala_outpost": [
+    3799800
+   ],
+   "av1_puppet_kamala": [
+    1464021
+   ],
+   "av1_puppet_mainmenu_kamala": [
+    2912812
+   ],
+   "av1_puppet_wcap_kamala_khan": [
+    2978456
+   ],
+   "av1_ui_puppet_endofmission_msmarvel": [
+    1957967
+   ],
+   "av1_ui_puppet_msmarvel": [
+    1957470
+   ],
+   "av1_ui_puppet_quinjet_msmarvel": [
+    1957120
+   ],
+   "hc_npc_kamala": [
+    1451567
+   ],
+   "hybrid_kamala": [
+    2660548
+   ],
+   "kamala_khan": [
+    249836
+   ]
+  },
+  "2992": {
+   "av1_cine_costume_katebishop": [
+    3727667
+   ],
+   "av1_puppet_ambient_kate_bishop": [
+    1955982
+   ],
+   "av1_puppet_ambient_kate_bishop_outpost": [
+    3799825
+   ],
+   "av1_puppet_kate_bishop": [
+    2622952
+   ],
+   "av1_puppet_mainmenu_katebishop": [
+    3727131
+   ],
+   "av1_puppet_wcap_katebishop": [
+    3109156
+   ],
+   "av1_puppet_wcap_katebishop_noactor": [
+    3781508
+   ],
+   "av1_ui_puppet_hawkeye_katebishop": [
+    2334133
+   ],
+   "av1_ui_puppet_quinjet_hawkeye_katebishop": [
+    2334958
+   ],
+   "hc_npc_kate": [
+    3636233
+   ],
+   "kate_bishop": [
+    2334628
+   ]
+  },
+  "5782": {
+   "av1_cine_costume_black_panther": [
+    3853075
+   ],
+   "av1_puppet_ambient_black_panther_outpost": [
+    3810203
+   ],
+   "av1_puppet_mainmenu_blackpanther": [
+    3854723
+   ],
+   "av1_puppet_wcap_blackpanther": [
+    3850465
+   ],
+   "av1_ui_puppet_blackpanther": [
+    2334891
+   ],
+   "av1_ui_puppet_quinjet_blackpanther": [
+    2333850
+   ],
+   "black_panther": [
+    2333998
+   ]
+  },
+  "5781": {
+   "av1_puppet_ambient_hawkeye_outpost": [
+    3799776
+   ],
+   "av1_puppet_hawkeye": [
+    3783001
+   ],
+   "av1_puppet_hawkeye_coma": [
+    3786382
+   ],
+   "av1_puppet_mainmenu_hawkeye": [
+    3784069
+   ],
+   "av1_puppet_wcap_hawkeye": [
+    3786843
+   ],
+   "av1_ui_puppet_endofmission_hawkeye_clintbarton": [
+    2334375
+   ],
+   "av1_ui_puppet_hawkeye_clintbarton": [
+    2335053
+   ],
+   "av1_ui_puppet_quinjet_hawkeye_clintbarton": [
+    2335065
+   ],
+   "hawkeye": [
+    2334974
+   ],
+   "hc_npc_hawkeye": [
+    3783520
+   ]
+  },
+  "21714": {
+   "av1_puppet_ambient_janefoster_outpost": [
+    3900864
+   ],
+   "av1_puppet_mainmenu_janefoster": [
+    3901062
+   ],
+   "av1_ui_puppet_endofmission_jane_foster": [
+    3896027
+   ],
+   "av1_ui_puppet_jane_foster": [
+    3895870
+   ],
+   "av1_ui_puppet_quinjet_jane_foster": [
+    3895734
+   ],
+   "jane_foster": [
+    3895774
+   ]
+  },
+  "9005": {
+   "av1_puppet_ambient_wintersoldier_outpost": [
+    3905329
+   ],
+   "av1_puppet_mainmenu_wintersoldier": [
+    3906706
+   ],
+   "av1_puppet_wcap_wintersoldier": [
+    3906868
+   ],
+   "av1_ui_puppet_quinjet_wintersoldier": [
+    2335077
+   ],
+   "av1_ui_puppet_wintersoldier": [
+    2334541
+   ],
+   "winter_soldier": [
+    2334716
+   ]
+  },
+  "2278": {
+   "av1_cine_costume_ironman": [
+    3839472
+   ],
+   "av1_puppet_ambient_ironman": [
+    3787384
+   ],
+   "av1_puppet_ambient_ironman_end_intro": [
+    3787377
+   ],
+   "av1_puppet_ambient_ironman_outpost": [
+    3872182
+   ],
+   "av1_puppet_ironman": [],
+   "av1_puppet_ironman_chr_030_iss": [],
+   "av1_puppet_ironman_chr_030_queenbarnacle_midcut": [],
+   "av1_puppet_ironman_chr_030_thorintro": [],
+   "av1_puppet_ironman_modok_fight": [],
+   "av1_puppet_ironman_space_suit": [],
+   "av1_puppet_mainmenu_ironman": [],
+   "av1_puppet_wcap_ironman": [
+    3787813
+   ],
+   "av1_puppet_wcap_ironman_noactor": [
+    3787915
+   ],
+   "av1_ui_puppet_endofmission_ironman": [
+    1956898
+   ],
+   "av1_ui_puppet_ironman": [
+    1957050
+   ],
+   "av1_ui_puppet_ironman_spaceoms": [
+    1957142
+   ],
+   "av1_ui_puppet_quinjet_ironman": [
+    1957758
+   ],
+   "hc_npc_ironman": [],
+   "hybrid_ironman": [
+    1462618
+   ],
+   "ironman": [
+    250715
+   ],
+   "ironman_goldenacres": [
+    1956138
+   ],
+   "ironman_space_suit": [
+    1154820
+   ]
+  },
+  "2279": {
+   "av1_cine_costume_black_widow": [
+    1455718
+   ],
+   "av1_puppet_ambient_black_widow": [
+    1970768
+   ],
+   "av1_puppet_ambient_black_widow_outpost": [
+    3799706
+   ],
+   "av1_puppet_black_widow": [
+    1463054
+   ],
+   "av1_puppet_mainmenu_black_widow": [
+    2912949
+   ],
+   "av1_puppet_wcap_black_widow": [
+    3002487
+   ],
+   "av1_puppet_wcap_black_widow_videocall": [
+    3430422
+   ],
+   "av1_ui_puppet_blackwidow": [
+    1957729
+   ],
+   "av1_ui_puppet_endofmission_blackwidow": [
+    1956315
+   ],
+   "av1_ui_puppet_quinjet_blackwidow": [
+    1957742
+   ],
+   "black_widow": [
+    248415
+   ],
+   "hc_npc_black_widow": [
+    1455961
+   ]
+  },
+  "17204": {
+   "av1_puppet_ambient_spiderman_outpost": [
+    4071250
+   ],
+   "av1_puppet_mainmenu_spiderman": [
+    4072970
+   ],
+   "av1_ui_puppet_endofmission_spiderman": [
+    4070764
+   ],
+   "av1_ui_puppet_quinjet_spiderman": [
+    4070750
+   ],
+   "av1_ui_puppet_spiderman": [
+    4070134
+   ],
+   "spiderman": [
+    4070081
+   ]
+  }
+ },
+ "_table_ids": {
+  "2281": {
+   "av1_cine_costume_captain_america": [
+    1465524,
+    1465525
+   ],
+   "av1_puppet_ambient_captain": [
+    3137783,
+    3137786
+   ],
+   "av1_puppet_ambient_captain_outpost": [
+    3799751,
+    3799754
+   ],
+   "av1_puppet_captain_america": [
+    1463897,
+    1463900
+   ],
+   "av1_puppet_captain_america_ada_speech": [
+    1970672,
+    1970675
+   ],
+   "av1_puppet_captain_america_modok_hostage": [
+    1464074,
+    1464077
+   ],
+   "av1_puppet_mainmenu_captain": [
+    2913078,
+    2913082
+   ],
+   "av1_puppet_wcap_captain_america": [
+    2978389,
+    2978395
+   ],
+   "av1_ui_puppet_captainamerica": [
+    1957415,
+    1957420
+   ],
+   "av1_ui_puppet_endofmission_captainamerica": [
+    1956778,
+    1956783
+   ],
+   "av1_ui_puppet_quinjet_captainamerica": [
+    1957170,
+    1957176
+   ],
+   "captain_america": [
+    249488,
+    249552
+   ],
+   "hc_npc_captain_america": [
+    1455881,
+    1455889
+   ],
+   "steve_rogers": [
+    1957770
+   ]
+  },
+  "2277": {
+   "av1_cine_costume_hulk": [
+    1460749,
+    1460751
+   ],
+   "av1_puppet_ambient_hulk": [
+    1466731,
+    1466735
+   ],
+   "av1_puppet_hulk": [
+    1461614,
+    1461618
+   ],
+   "av1_puppet_hulk_chr_everyone": [
+    1966288,
+    1966290
+   ],
+   "av1_puppet_hulk_end_010_antenna": [
+    1466318,
+    1466322
+   ],
+   "av1_puppet_hulk_end_030_tortakeoff_crash": [
+    1462758,
+    1462763
+   ],
+   "av1_puppet_hulk_end_050_beam": [
+    2944624,
+    2944628
+   ],
+   "av1_puppet_mainmenu_hulk": [
+    2913051,
+    2913056
+   ],
+   "av1_puppet_wcap_hulk": [
+    3334658,
+    3334664
+   ],
+   "av1_ui_puppet_endofmission_hulk": [
+    1957481,
+    1957486
+   ],
+   "av1_ui_puppet_hulk": [
+    1957579,
+    1957584
+   ],
+   "av1_ui_puppet_quinjet_hulk": [
+    1955934,
+    1955940
+   ],
+   "hulk": [
+    250257,
+    250321
+   ],
+   "hybrid_hulk": [
+    1460644
+   ]
+  },
+  "2280": {
+   "av1_cine_costume_thor": [
+    1460569,
+    1460571
+   ],
+   "av1_puppet_ambient_thor": [
+    1459933,
+    1459937
+   ],
+   "av1_puppet_ambient_thor_outpost": [
+    3799848,
+    3799852
+   ],
+   "av1_puppet_mainmenu_thor": [
+    2912763,
+    2912768
+   ],
+   "av1_puppet_thor": [
+    1457223,
+    1457227
+   ],
+   "av1_puppet_thor_ggb": [
+    2657876,
+    2657880
+   ],
+   "av1_puppet_thor_modok_fight": [
+    2892712,
+    2892716
+   ],
+   "av1_puppet_wcap_thor": [
+    2990138,
+    2990145
+   ],
+   "av1_puppet_wcap_thor_fake": [
+    3881314,
+    3881320
+   ],
+   "av1_ui_puppet_endofmission_thor": [
+    1957924,
+    1957929
+   ],
+   "av1_ui_puppet_quinjet_thor": [
+    1957910,
+    1957916
+   ],
+   "av1_ui_puppet_thor": [
+    1956020,
+    1956025
+   ],
+   "hc_npc_thor": [
+    1456294,
+    1456302
+   ],
+   "hybrid_thor": [
+    1462300,
+    1462308
+   ],
+   "thor": [
+    249244,
+    249306
+   ]
+  },
+  "2276": {
+   "av1_cine_costume_kamala_khan": [
+    1449652,
+    1449654
+   ],
+   "av1_puppet_ambient_kamala": [
+    3746078,
+    3746082
+   ],
+   "av1_puppet_ambient_kamala_outpost": [
+    3799798,
+    3799802
+   ],
+   "av1_puppet_kamala": [
+    1464019,
+    1464023
+   ],
+   "av1_puppet_mainmenu_kamala": [
+    2912809,
+    2912814
+   ],
+   "av1_puppet_wcap_kamala_khan": [
+    2978453,
+    2978460
+   ],
+   "av1_ui_puppet_endofmission_msmarvel": [
+    1957964,
+    1957969
+   ],
+   "av1_ui_puppet_msmarvel": [
+    1957467,
+    1957472
+   ],
+   "av1_ui_puppet_quinjet_msmarvel": [
+    1957117,
+    1957123
+   ],
+   "hc_npc_kamala": [
+    1451564,
+    1451572
+   ],
+   "hybrid_kamala": [
+    2660545
+   ],
+   "kamala_khan": [
+    249783,
+    249842
+   ]
+  },
+  "2992": {
+   "av1_cine_costume_katebishop": [
+    3727666,
+    3727668
+   ],
+   "av1_puppet_ambient_kate_bishop": [
+    3603510,
+    3603511
+   ],
+   "av1_puppet_ambient_kate_bishop_outpost": [
+    3799823,
+    3799827
+   ],
+   "av1_puppet_kate_bishop": [
+    3593353,
+    3593354
+   ],
+   "av1_puppet_mainmenu_katebishop": [
+    3727128,
+    3727133
+   ],
+   "av1_puppet_wcap_katebishop": [
+    3593685,
+    3593686
+   ],
+   "av1_puppet_wcap_katebishop_noactor": [
+    3781506,
+    3781512
+   ],
+   "av1_ui_puppet_hawkeye_katebishop": [
+    2334095,
+    2334135
+   ],
+   "av1_ui_puppet_quinjet_hawkeye_katebishop": [
+    2334955,
+    2334961
+   ],
+   "hc_npc_kate": [
+    3636230,
+    3636238
+   ],
+   "kate_bishop": [
+    2334622,
+    2334633
+   ]
+  },
+  "5782": {
+   "av1_cine_costume_black_panther": [
+    3783998,
+    3783999
+   ],
+   "av1_puppet_ambient_black_panther_outpost": [
+    3810201,
+    3810205
+   ],
+   "av1_puppet_mainmenu_blackpanther": [
+    3854720,
+    3854725
+   ],
+   "av1_puppet_wcap_blackpanther": [
+    3743189,
+    3743194
+   ],
+   "av1_ui_puppet_blackpanther": [
+    2334888,
+    2334893
+   ],
+   "av1_ui_puppet_quinjet_blackpanther": [
+    2333842,
+    2333853
+   ],
+   "black_panther": [
+    2333993,
+    2334003
+   ]
+  },
+  "5781": {
+   "av1_puppet_ambient_hawkeye_outpost": [
+    3799774,
+    3799778
+   ],
+   "av1_puppet_hawkeye": [
+    1459456,
+    1459464
+   ],
+   "av1_puppet_hawkeye_coma": [
+    3786380,
+    3786384
+   ],
+   "av1_puppet_mainmenu_hawkeye": [
+    3784066,
+    3784071
+   ],
+   "av1_puppet_wcap_hawkeye": [
+    3043042,
+    3043048
+   ],
+   "av1_ui_puppet_endofmission_hawkeye_clintbarton": [
+    2334372,
+    2334377
+   ],
+   "av1_ui_puppet_hawkeye_clintbarton": [
+    2335050,
+    2335055
+   ],
+   "av1_ui_puppet_quinjet_hawkeye_clintbarton": [
+    2335062,
+    2335068
+   ],
+   "hawkeye": [
+    2334970,
+    2334979
+   ],
+   "hc_npc_hawkeye": [
+    3783517,
+    3783525
+   ]
+  },
+  "21714": {
+   "av1_puppet_ambient_janefoster_outpost": [
+    3900863,
+    3900865
+   ],
+   "av1_puppet_mainmenu_janefoster": [
+    3901059,
+    3901064
+   ],
+   "av1_ui_puppet_endofmission_jane_foster": [
+    3896024,
+    3896029
+   ],
+   "av1_ui_puppet_jane_foster": [
+    3895867,
+    3895872
+   ],
+   "av1_ui_puppet_quinjet_jane_foster": [
+    3895730,
+    3895737
+   ],
+   "jane_foster": [
+    3895764,
+    3895779
+   ]
+  },
+  "9005": {
+   "av1_puppet_ambient_wintersoldier_outpost": [
+    3905326,
+    3905331
+   ],
+   "av1_puppet_mainmenu_wintersoldier": [
+    3906703,
+    3906708
+   ],
+   "av1_puppet_wcap_wintersoldier": [
+    3906865,
+    3906872
+   ],
+   "av1_ui_puppet_quinjet_wintersoldier": [
+    3592050,
+    3592052
+   ],
+   "av1_ui_puppet_wintersoldier": [
+    2334536,
+    2334543
+   ],
+   "winter_soldier": [
+    2334712,
+    2334721
+   ]
+  },
+  "2278": {
+   "av1_cine_costume_ironman": [
+    1461708,
+    1461709
+   ],
+   "av1_puppet_ambient_ironman": [
+    1462788,
+    1462791
+   ],
+   "av1_puppet_ambient_ironman_end_intro": [
+    1467266,
+    1467269
+   ],
+   "av1_puppet_ambient_ironman_outpost": [
+    3872179,
+    3872184
+   ],
+   "av1_puppet_ironman": [
+    1458197,
+    1458200
+   ],
+   "av1_puppet_ironman_chr_030_iss": [
+    1971395,
+    1971398
+   ],
+   "av1_puppet_ironman_chr_030_queenbarnacle_midcut": [
+    1970422,
+    1970425
+   ],
+   "av1_puppet_ironman_chr_030_thorintro": [
+    1970914,
+    1970917
+   ],
+   "av1_puppet_ironman_modok_fight": [
+    2892403,
+    2892406
+   ],
+   "av1_puppet_ironman_space_suit": [
+    1465163,
+    1465166
+   ],
+   "av1_puppet_mainmenu_ironman": [
+    2912843,
+    2912847
+   ],
+   "av1_puppet_wcap_ironman": [
+    3351062,
+    3351068
+   ],
+   "av1_puppet_wcap_ironman_noactor": [
+    3781553,
+    3781558
+   ],
+   "av1_ui_puppet_endofmission_ironman": [
+    1956895,
+    1956900
+   ],
+   "av1_ui_puppet_ironman": [
+    1957048,
+    1957052
+   ],
+   "av1_ui_puppet_ironman_spaceoms": [
+    1957140
+   ],
+   "av1_ui_puppet_quinjet_ironman": [
+    1957755,
+    1957761
+   ],
+   "hc_npc_ironman": [
+    1458217,
+    1458225
+   ],
+   "hybrid_ironman": [
+    1462615
+   ],
+   "ironman": [
+    250658,
+    250721
+   ],
+   "ironman_goldenacres": [
+    1956134
+   ],
+   "ironman_space_suit": [
+    1154817
+   ]
+  },
+  "2279": {
+   "av1_cine_costume_black_widow": [
+    1455717,
+    1455719
+   ],
+   "av1_puppet_ambient_black_widow": [
+    1970766,
+    1970770
+   ],
+   "av1_puppet_ambient_black_widow_outpost": [
+    3799704,
+    3799708
+   ],
+   "av1_puppet_black_widow": [
+    1463052,
+    1463056
+   ],
+   "av1_puppet_mainmenu_black_widow": [
+    2912946,
+    2912951
+   ],
+   "av1_puppet_wcap_black_widow": [
+    3002484,
+    3002491
+   ],
+   "av1_puppet_wcap_black_widow_videocall": [
+    3430420,
+    3430426
+   ],
+   "av1_ui_puppet_blackwidow": [
+    1957726,
+    1957731
+   ],
+   "av1_ui_puppet_endofmission_blackwidow": [
+    1956312,
+    1956317
+   ],
+   "av1_ui_puppet_quinjet_blackwidow": [
+    1957739,
+    1957745
+   ],
+   "black_widow": [
+    248358,
+    248421
+   ],
+   "hc_npc_black_widow": [
+    1455958,
+    1455966
+   ]
+  },
+  "17204": {
+   "av1_puppet_ambient_spiderman_outpost": [
+    4071210,
+    4071252
+   ],
+   "av1_puppet_mainmenu_spiderman": [
+    4072968,
+    4072972
+   ],
+   "av1_ui_puppet_endofmission_spiderman": [
+    4070762,
+    4070766
+   ],
+   "av1_ui_puppet_quinjet_spiderman": [
+    4070743,
+    4070753
+   ],
+   "av1_ui_puppet_spiderman": [
+    4070132,
+    4070136
+   ],
+   "spiderman": [
+    4070078,
+    4070086
+   ]
+  }
+ },
+ "17204": [
+  "av1_puppet_ambient_spiderman_outpost",
+  "av1_puppet_mainmenu_spiderman",
+  "av1_ui_puppet_endofmission_spiderman",
+  "av1_ui_puppet_quinjet_spiderman",
+  "av1_ui_puppet_spiderman",
+  "spiderman"
+ ]
+}

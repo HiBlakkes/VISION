@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vision-avtool"
+version = "0.1.0"
+description = "Asset browser, extractor, and modding toolkit for Marvel's Avengers (PC)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26,<2.0",
+    "scipy>=1.11",
+    "pillow>=10.0",
+    "etcpak>=0.9.15",
+]
+
+[project.optional-dependencies]
+gui = [
+    "PySide6-Essentials>=6.7,<6.10",
+    "moderngl>=5.12",
+    "glcontext>=3.0",
+]
+
+[project.scripts]
+avtool = "avtool.cli:main"
+avtool-gui = "avtool.gui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+avtool = ["data/*", "README.md", "archive/*.c"]
