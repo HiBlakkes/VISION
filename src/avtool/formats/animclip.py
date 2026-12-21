@@ -99,7 +99,8 @@ def _decode_batch(b, ptr, ids, nf, msf, nb, extra) -> ClipData:
     bones = [int(v) for _, v in sorted(ids.items())][:nb]
     if len(bones) < nb:
         raise ClipError("bone id list is shorter than the bone count")
-    n = nb * 3
+    k = 3 if b[0xB2] else 2        # tracks per bone: rotation, position (+ scale); 0 at 0xB2 = no scale channel
+    n = nb * k
     nw = (n + 31) // 32
     absent = struct.unpack_from(f"<{nw}I", b, ptr[0xB8])
     fixed = struct.unpack_from(f"<{nw}I", b, ptr[0xC0])
@@ -143,9 +144,9 @@ def _decode_batch(b, ptr, ids, nf, msf, nb, extra) -> ClipData:
             out[f0:f1, anim] = u * adj[:, 3:] + adj[:, :3]
     clip = ClipData(nf, msf, bones, {}, "batch", extra)
     for i in present:
-        a = i % 3
+        a = i % k
         v = out[:, i] * (math.pi if a == ROT else 100.0 if a == POS else 1.0)
-        clip.tracks.setdefault(bones[i // 3], {})[a] = v
+        clip.tracks.setdefault(bones[i // k], {})[a] = v
     return clip
 
 
