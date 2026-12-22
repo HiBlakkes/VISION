@@ -81,6 +81,14 @@ class IdLock:
         if path.is_file():
             self.data.update(json.loads(path.read_text()))
         self.dirty = False
+        self.claims: Dict[Tuple[str, str], str] = {}     # this build: implicit key -> what the first user made
+
+    def key(self, res_type: int, name: str, sig: str, target: str) -> str:
+        """An implicit key (replaced_<id>, repointed_<id>, edited_<id>) is per mod, but two targets can make
+        different copies under it (two packaged recolors). Targets making the same copy share
+        the key and its id; a target making a different one gets its own key, <name>@<target>."""
+        first = self.claims.setdefault((KIND[res_type], name), sig)
+        return name if first == sig else f"{name}@{target}"
 
     def get(self, res_type: int, name: str, taken: Set[int], explicit: Optional[int] = None) -> int:
         kind = KIND[res_type]
@@ -675,7 +683,8 @@ def _pack_target(fs: GameFS, game_dir: Path, drm: str, t: dict, lock: IdLock, ta
             continue
         old_id = int(r["id"])
         loc = finder.find(5, old_id)
-        tid = lock.get(5, f"replaced_{old_id}", taken[5] | {i for (ty, i) in have if ty == 5})
+        key = lock.key(5, f"replaced_{old_id}", str(F(r["file"]).resolve()), drm)
+        tid = lock.get(5, key, taken[5] | {i for (ty, i) in have if ty == 5})
         taken[5].add(tid)
         nr.add_texture(loc.asset, loc.manifest, F(r["file"]), new_id=tid)
         redirect[old_id] = tid
@@ -689,12 +698,17 @@ def _pack_target(fs: GameFS, game_dir: Path, drm: str, t: dict, lock: IdLock, ta
                          "params": ed.get("params", {})})
         edit_swaps[int(ed["id"])] = nm
     # ---- new materials ---------------------------------------------------------------
+    edited = set(edit_swaps.values())
     for nmat in new_mats:
         tpl = int(nmat["copy_of"])
         loc = finder.find(10, tpl)
         # keys: an old texture id (every binding of it) or a slot name from material-info (that slot)
         mapping = {(int(k) if str(k).isdigit() else k): ref(v, 5) for k, v in (nmat.get("textures") or {}).items()}
-        mid = _lock_get_clear(lock, 10, nmat["name"], taken[10] | {i for (ty, i) in have if ty == 10}, loc.manifest, nmat.get("id"))
+        key = nmat["name"]
+        if key in edited:
+            key = lock.key(10, key, json.dumps([sorted(mapping.items(), key=str), nmat.get("params"),
+                                                sorted(redirect.items())], sort_keys=True, default=str), drm)
+        mid = _lock_get_clear(lock, 10, key, taken[10] | {i for (ty, i) in have if ty == 10}, loc.manifest, nmat.get("id"))
         taken[10].add(mid)
         nr.add_material(fs, loc.manifest, loc.owner, tpl, mapping, new_id=mid, params=nmat.get("params"),
                         redirect=redirect)
@@ -851,7 +865,8 @@ def _pack_target(fs: GameFS, game_dir: Path, drm: str, t: dict, lock: IdLock, ta
             used = {x.res_id for x in _pr(pt.load(), pt.ref_size).externals_of(5)}
             if not used & set(redirect):
                 continue
-            cid = lock.get(10, f"repointed_{mid}", taken[10] | {i for (ty, i) in have if ty == 10})
+            key = lock.key(10, f"repointed_{mid}", repr(sorted((k, v) for k, v in redirect.items() if k in used)), drm)
+            cid = lock.get(10, key, taken[10] | {i for (ty, i) in have if ty == 10})
             taken[10].add(cid)
             nr.add_material(fs, loc.manifest, loc.owner, mid, {}, new_id=cid, redirect=redirect)
             entries += finder.entries_for([(10, mid)], have)
