@@ -119,6 +119,11 @@ def export(game_dir: Path, name: str, out_dir: Path, fs=None, mod_dir: Optional[
             if nfo.is_file():
                 shutil.copyfile(nfo, T / f"bigfile._mod.{name}.000.000.nfo")
             files = [tiger.name, f"bigfile._mod.{name}.000.000.nfo"]
+            if (T / files[1]).is_file():
+                uses = _uses_mods(G, T / files[1], rec.get("uses_mods") or {})
+                rec = {k: v for k, v in rec.items() if k != "uses_mods"}
+                if uses:
+                    rec["uses_mods"] = uses
         block = rec.get("new_weapons")
         if block:
             # icons: from the installed copy, else the build folder or the mod folder
@@ -143,6 +148,40 @@ def export(game_dir: Path, name: str, out_dir: Path, fs=None, mod_dir: Optional[
                     zf.write(f, f.relative_to(T).as_posix())
     lines.append(f"wrote {z} ({z.stat().st_size:,} bytes; avmod.json + README.txt inside)")
     return lines
+
+
+def _uses_mods(G: Path, nfo: Path, known: dict) -> dict:
+    """{dlcindex: mod name} of the other mods whose resources the archive points into, read from the archive itself."""
+    import re
+    from ..archive.tiger import TigerSet
+    from ..archive import cdrm
+    from ..archive.drm import Manifest
+    s = TigerSet(nfo, None)
+    try:
+        used = set()
+        for row in range(len(s.records)):
+            d = cdrm.maybe_decompress(s.read_record(row))
+            if Manifest.looks_like(d):
+                used |= {l.archive for l in Manifest.parse(d).locs
+                         if l.archive >= modbuild.FIRST_MOD_DLCINDEX and l.archive != s.dlcindex}
+    finally:
+        s.close()
+    if not used:
+        return {}
+    here = {}
+    for p in sorted(G.glob("bigfile._mod.*.000.000.nfo")) + sorted(G.glob("bigfile._mod.*.000.000.nfo.disabled")):
+        try:                                                        # an enabled mod wins an index over a disabled one
+            m = re.search(r"\bdlcindex (\d+)", p.read_text(errors="replace"))
+        except OSError:
+            continue
+        if m:
+            here.setdefault(int(m.group(1)), p.name[len("bigfile._mod."):].split(".000.000.nfo")[0])
+    out = {}
+    for d in sorted(used):
+        n = here.get(d) or known.get(str(d))
+        if n:
+            out[str(d)] = n
+    return out
 
 
 def _meta_from_archive(path: Path) -> Optional[dict]:
