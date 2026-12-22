@@ -246,11 +246,14 @@ def build(overrides: List[Override], mod_name: str, out_dir: Path, package: int,
             # copied entries go before the main (root) entry, like the game's own lists; inserted
             # first so replacements can target them (e.g. a new texture of a carried-over material)
             main = m.main_index
+            no_main = main >= len(m.ids)        # object DRMs (dbi_*) have none: main_index 0xFFFFFFFF
+            at = len(m.ids) if no_main else main
             for j, (ident, loc) in enumerate(ov.extra_entries):
-                m.ids.insert(main + j, ident); m.locs.insert(main + j, loc)
-            m.main_index = main + len(ov.extra_entries)
+                m.ids.insert(at + j, ident); m.locs.insert(at + j, loc)
+            if not no_main:
+                m.main_index = main + len(ov.extra_entries)
             lines.append(f"  + {len(ov.extra_entries)} manifest entries copied from other DRMs (materials, textures, "
-                         f"shader libraries); main entry now {m.main_index}")
+                         f"shader libraries); " + ("no main entry (kept)" if no_main else f"main entry now {m.main_index}"))
         for ri, r in enumerate(ov.replacements):
             ks = [k for k, (i, l) in enumerate(zip(m.ids, m.locs))
                   if i.res_type == r.res_type and i.res_id == r.res_id and l.chunk == r.chunk]

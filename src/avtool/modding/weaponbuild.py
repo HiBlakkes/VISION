@@ -107,9 +107,7 @@ class _Actor:
     def override(self) -> Optional[modbuild.Override]:
         if not self.changed and not self.extra and not self.included:
             return None
-        manifest = self.manifest
-        if manifest.main_index >= len(manifest.ids):      # "no main entry": stays so after entries are added
-            manifest.main_index = 0xFFFFFFFF - len(self.extra)
+        manifest = self.manifest      # "no main entry" (main_index past the list) is kept by modbuild.build
         reps = []
         for rid in sorted(self.changed):
             d, chunk = self.tables[rid]
