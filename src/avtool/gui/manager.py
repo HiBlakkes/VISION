@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import List, Optional
 
 from PySide6.QtCore import Qt, QThreadPool
-from PySide6.QtGui import QBrush, QColor, QFont
+from PySide6.QtGui import QBrush, QColor, QFont, QKeySequence, QShortcut
 from PySide6.QtWidgets import (QAbstractItemView, QApplication, QFileDialog, QHBoxLayout, QHeaderView, QLabel, QMainWindow,
                                QMessageBox, QPushButton, QSplitter, QTableWidget, QTableWidgetItem, QTabWidget, QTextEdit,
                                QVBoxLayout, QWidget)
@@ -133,7 +133,8 @@ class ModManager(QMainWindow):
         self.table = QTableWidget(0, len(self.COLS))
         self.table.setHorizontalHeaderLabels(self.COLS)
         self.table.setSelectionBehavior(QAbstractItemView.SelectRows)
-        self.table.setSelectionMode(QAbstractItemView.SingleSelection)
+        self.table.setSelectionMode(QAbstractItemView.ExtendedSelection)
+        QShortcut(QKeySequence.Delete, self.table, activated=self.delete_selected, context=Qt.WidgetShortcut)
         self.table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeToContents)
         self.table.horizontalHeader().setStretchLastSection(True)
         self.table.itemChanged.connect(self._toggled)
@@ -145,6 +146,7 @@ class ModManager(QMainWindow):
                          ("Install mod (zip)...", self.install_shared),
                          ("Install mod (folder)...", self.install_folder),
                          ("Export for sharing...", self.export_mod),
+                         ("Delete selected...", self.delete_selected),
                          ("Refresh", self.refresh)):
             b = QPushButton(text); b.clicked.connect(fn); hb.addWidget(b)
         hb.addStretch(1)
@@ -173,7 +175,8 @@ class ModManager(QMainWindow):
         self.asi_table = QTableWidget(0, len(self.ASI_COLS))
         self.asi_table.setHorizontalHeaderLabels(self.ASI_COLS)
         self.asi_table.setSelectionBehavior(QAbstractItemView.SelectRows)
-        self.asi_table.setSelectionMode(QAbstractItemView.SingleSelection)
+        self.asi_table.setSelectionMode(QAbstractItemView.ExtendedSelection)
+        QShortcut(QKeySequence.Delete, self.asi_table, activated=self.delete_selected_asi, context=Qt.WidgetShortcut)
         self.asi_table.horizontalHeader().setSectionResizeMode(QHeaderView.ResizeToContents)
         self.asi_table.horizontalHeader().setStretchLastSection(True)
         self.asi_table.itemChanged.connect(self._asi_toggled)
@@ -183,6 +186,7 @@ class ModManager(QMainWindow):
         for text, fn in (("Enable all", lambda: self.set_all_asi(True)),
                          ("Disable all", lambda: self.set_all_asi(False)),
                          ("Install .asi mod...", self.install_asi_mod),
+                         ("Delete selected...", self.delete_selected_asi),
                          ("Open mods folder", self.open_mods_folder),
                          ("Refresh", self.refresh_asi)):
             b = QPushButton(text); b.clicked.connect(fn); as_hb.addWidget(b)
@@ -394,6 +398,38 @@ class ModManager(QMainWindow):
             self.append_log(f"error installing {Path(f).name}: {ex}", logging.ERROR)
         self.refresh_asi()
 
+    def delete_selected_asi(self):
+        rows = sorted({idx.row() for idx in self.asi_table.selectionModel().selectedRows()})
+        mods = [self.asi_mods[r] for r in rows if 0 <= r < len(self.asi_mods)]
+        if not mods:
+            QMessageBox.information(self, "Mod Manager", "Select one or more script mods to delete first.")
+            return
+        names = [m["path"].name for m in mods]
+        preview = "\n".join(names[:10])
+        if len(names) > 10:
+            preview += f"\n... and {len(names) - 10} more"
+        reply = QMessageBox.question(
+            self,
+            "Delete ScriptHook Mods",
+            f"Permanently delete {len(mods)} script mod(s)?\n\n{preview}",
+            QMessageBox.Yes | QMessageBox.No,
+            QMessageBox.No,
+        )
+        if reply != QMessageBox.Yes:
+            return
+        deleted = 0
+        for mod in mods:
+            try:
+                mod["path"].unlink()
+                deleted += 1
+                self.append_log(f"deleted script mod: {mod['path'].name}")
+            except Exception as ex:
+                QMessageBox.warning(self, "ScriptHook Mod Error", f"Cannot delete {mod['name']}: {ex}")
+                self.append_log(f"error deleting {mod['name']}: {ex}", logging.ERROR)
+        if deleted:
+            self.append_log(f"deleted {deleted} script mod(s)")
+        self.refresh_asi()
+
     def open_mods_folder(self):
         mods_dir = self.game_dir / "mods"
         mods_dir.mkdir(parents=True, exist_ok=True)
@@ -458,6 +494,47 @@ class ModManager(QMainWindow):
                 self.append_log(l)
             self.refresh()
         self.run(work, on_result=done, busy="merging outfit info")
+
+    def delete_selected(self):
+        from ..modding import manager as MG
+        rows = sorted({idx.row() for idx in self.table.selectionModel().selectedRows()})
+        mods = [self.mods[r] for r in rows if 0 <= r < len(self.mods)]
+        if not mods:
+            QMessageBox.information(self, "Mod Manager", "Select one or more mods to delete first.")
+            return
+        names = [m.name for m in mods]
+        preview = "\n".join(names[:10])
+        if len(names) > 10:
+            preview += f"\n... and {len(names) - 10} more"
+        reply = QMessageBox.question(
+            self,
+            "Delete Mods",
+            f"Permanently delete {len(mods)} mod(s) and their archive files?\n\n{preview}",
+            QMessageBox.Yes | QMessageBox.No,
+            QMessageBox.No,
+        )
+        if reply != QMessageBox.Yes:
+            return
+        deleted = 0
+        had_enabled = False
+        for mi in mods:
+            try:
+                MG.delete_mod(self.game_dir, mi.name)
+                deleted += 1
+                if mi.enabled:
+                    had_enabled = True
+                self.append_log(f"deleted {mi.name}")
+            except MG.ManagerError as ex:
+                QMessageBox.warning(self, "Mod Manager", str(ex))
+                self.append_log(f"error deleting {mi.name}: {ex}", logging.ERROR)
+            except Exception as ex:
+                QMessageBox.warning(self, "Mod Manager", f"Cannot delete {mi.name}: {ex}")
+                self.append_log(f"error deleting {mi.name}: {ex}", logging.ERROR)
+        if deleted:
+            self.append_log(f"deleted {deleted} mod(s)")
+        self.refresh()
+        if had_enabled:
+            self.apply()
 
     def export_mod(self):
         from ..modding import share as SH

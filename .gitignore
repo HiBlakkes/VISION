@@ -17,6 +17,7 @@ dist_next/
 *.log
 vision.log
 avtest_bridge.*
+settings.json
 
 # Extracted / proprietary game assets
 src/avtool/export/*.drm/

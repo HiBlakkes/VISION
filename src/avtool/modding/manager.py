@@ -206,6 +206,30 @@ def set_order(game_dir: Path, names: List[str]) -> None:
     save_state(Path(game_dir), st)
 
 
+def delete_mod(game_dir: Path, name: str) -> List[Path]:
+    """Delete an installed archive mod (its .tiger/.nfo files, registry record, and state entries)."""
+    G = Path(game_dir)
+    if name == MERGED:
+        raise ManagerError(f"{name} is generated automatically and cannot be deleted directly")
+    prefix = f"bigfile._mod.{name}.000."
+    removed: List[Path] = []
+    targets = [p for p in sorted(G.glob(f"{prefix}*")) if p.is_file() and p.name.startswith(prefix)]
+    reg = registry(G) / f"{name}.json"
+    if reg.is_file():
+        targets.append(reg)
+    try:
+        for t in targets:
+            t.unlink()
+            removed.append(t)
+    except PermissionError:
+        raise ManagerError(f"cannot delete {name}: the game is probably running -- close it first")
+    st = load_state(G)
+    st["order"] = [n for n in st.get("order", []) if n != name]
+    st["disabled_info"] = [n for n in st.get("disabled_info", []) if n != name]
+    save_state(G, st)
+    return removed
+
+
 def register(game_dir: Path, name: str, outfit_info: dict, mod_dir: Optional[Path], archive: bool = True,
              new_outfits: Optional[list] = None, new_weapons: Optional[dict] = None) -> Path:
     """Record an installed avtool mod (called by ``avtool pack --install``).  A mod without an
