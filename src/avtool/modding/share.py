@@ -409,8 +409,11 @@ def install(game_dir: Path, src: Path, fs=None) -> List[str]:
             from ..archive import cdrm
             from ..archive.drm import Manifest
             theirs = installed_new_ids(G, name)
+            # a mod built on another one (a Spider-Man outfit on ps4_spiderman) replaces some of that mod's
+            # resources under their own ids on purpose: only ids of mods it does not build on are a clash
+            base = set(rl.by_mod)
             s = TigerSet(T / "_renumbered" / f"bigfile._mod.{name}.000.000.nfo", None)
-            clash = set()
+            clash, replaced = set(), {}
             for row in range(len(s.records)):
                 data = cdrm.maybe_decompress(s.read_record(row))
                 if not Manifest.looks_like(data):       # whole-file record (e.g. legacy avmod.json)
@@ -418,8 +421,14 @@ def install(game_dir: Path, src: Path, fs=None) -> List[str]:
                 m = Manifest.parse(data)
                 for i, l in zip(m.ids, m.locs):
                     if l.archive == pkg and (i.res_type, i.res_id) in theirs:
-                        clash.add(f"{i.res_type}:{i.res_id} ({theirs[(i.res_type, i.res_id)]})")
+                        owner = theirs[(i.res_type, i.res_id)]
+                        if owner in base:
+                            replaced.setdefault(owner, set()).add((i.res_type, i.res_id))
+                        else:
+                            clash.add(f"{i.res_type}:{i.res_id} ({owner})")
             s.close()
+            for owner, ids in replaced.items():
+                lines.append(f"replaces {len(ids)} resource(s) of {owner} (same ids, on purpose)")
             if clash:
                 raise ShareError(f"{name} adds resource ids another installed mod already uses: "
                                  f"{', '.join(sorted(clash)[:6])}; disable that mod or ask for a rebuild")
