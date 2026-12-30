@@ -234,7 +234,7 @@ def warm_resource_index(fs: GameFS) -> None:
 
 
 def plan_materials(fs: GameFS, scene, target_manifest, material_ids: List[int], sources: List[str],
-                   keep_face: bool, lines: List[str]):
+                   keep_face: bool, lines: List[str], exclude_labels=MERGED_LABELS):
     """Materials the glTF uses that the target lacks: find them in the source DRMs, give them new
     slots after the target's, and collect the manifest entries (material + textures + shader
     libraries) to copy into the target.  Returns (extra_mat_slots, extra_entries, missing)."""
@@ -252,7 +252,7 @@ def plan_materials(fs: GameFS, scene, target_manifest, material_ids: List[int], 
     extra_slots, entries, found = {}, [], set()
     for drm in dict.fromkeys(sources):
         try:
-            se = active_entry(fs, drm)
+            se = active_entry(fs, drm, exclude_labels)
         except FileNotFoundError:
             lines.append(f"material source {drm}: not found"); continue
         sm = fs.manifest(se)
@@ -270,7 +270,7 @@ def plan_materials(fs: GameFS, scene, target_manifest, material_ids: List[int], 
     missing = [m for m in need if m not in found]
     if missing:                                  # not in the named sources: look through every outfit
         for drm, mids in find_materials(fs, missing).items():
-            se = active_entry(fs, drm)
+            se = active_entry(fs, drm, exclude_labels)
             sm = fs.manifest(se)
             idx, counts, _miss = MT.dependency_entries(fs, sm, se.name, mids, have)
             for k in idx:
@@ -394,7 +394,7 @@ def source_formats(fs: GameFS, drms: List[str]) -> Dict[str, list]:
     return out
 
 
-def material_parts(fs: GameFS, drms: List[str]) -> Dict[int, dict]:
+def material_parts(fs: GameFS, drms: List[str], exclude_labels=MERGED_LABELS) -> Dict[int, dict]:
     """material id -> {drm, mesh, part (0x70 record hex), face} from the models of ``drms``
     (first DRM wins; a non-shadow LOD-1 part preferred).  Recovers, for a glTF edited in Blender
     (which drops avtool's per-piece labels), the part record and source vertex layout of a piece
@@ -403,7 +403,7 @@ def material_parts(fs: GameFS, drms: List[str]) -> Dict[int, dict]:
     out: Dict[int, dict] = {}
     for drm in dict.fromkeys(d for d in drms if d):
         try:
-            se = active_entry(fs, drm)
+            se = active_entry(fs, drm, exclude_labels)
             a, _n, _h = find_model(fs, fs.manifest(se), se.name)
             mats = find_model.material_ids or []
             n = Nesh.parse(a.parts[0].load())
