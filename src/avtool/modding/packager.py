@@ -223,7 +223,7 @@ def _from_glb(fs: GameFS, finder, rt: int, rid: int, chunk: int, path: Path, lin
         if rt == AN.ANIM_TYPE:
             def skeleton_for(gids):
                 from ..archive.skeletons import SkeletonResolver
-                e = api.active_entry(fs, loc.owner)
+                e = _active(fs, loc.owner)
                 return AN.find_skeleton(gids, fs.assets(fs.manifest(e), e.name), SkeletonResolver(fs), loc.owner)
             out = AN.encode_replacement(path, part.load(), rid, skeleton_for, notes)
         else:
@@ -238,6 +238,18 @@ def _from_glb(fs: GameFS, finder, rt: int, rid: int, chunk: int, path: Path, lin
     return out
 
 
+def _skip(fs: GameFS) -> tuple:
+    """Sets a build never reads DRMs from: VISION's merged mods and the project's installed copy, i.e. the archive
+    its last Build & Install put in the game folder (``fs.fallback_skip`` holds the project's name).  A build starts
+    from the game's files plus the other enabled mods: the installed copy already has the project's changes in it
+    (materials swapped, new ids) and may link into another mod that is unticked since."""
+    return api.MERGED_LABELS + tuple(getattr(fs, "fallback_skip", None) or ())
+
+
+def _active(fs: GameFS, drm: str):
+    return api.active_entry(fs, drm, exclude_labels=_skip(fs))
+
+
 def short_(drm: str) -> str:
     return drm.split(chr(92))[-1].replace(".drm", "").replace("charactermesh__", "")
 
@@ -250,7 +262,7 @@ class Finder:
         self.sources = []
         for d in dict.fromkeys(drms):
             try:
-                e = api.active_entry(fs, d)
+                e = _active(fs, d)
             except FileNotFoundError:
                 log.warning("search DRM %s not found", d)
                 continue
@@ -261,7 +273,7 @@ class Finder:
         if any(o.lower().endswith(d.lower().split(chr(92))[-1].removesuffix(".drm") + ".drm") for o, _m, _A in self.sources):
             return False
         try:
-            e = api.active_entry(self.fs, d)
+            e = _active(self.fs, d)
         except FileNotFoundError:
             return False
         m = self.fs.manifest(e)
@@ -561,7 +573,7 @@ def _icon_override(fs, cat, it, image: Path):
     for p in paths:
         drm = "pcx64-w\\Design\\Image Resources\\" + p
         try:
-            e = api.active_entry(fs, drm)
+            e = _active(fs, drm)
         except FileNotFoundError:
             lines.append(f"  icon image {p}: not in the archives (skipped)")
             continue
@@ -642,7 +654,7 @@ def _weapon_meshes(fs: GameFS, mod: str, entries: list) -> list:
 
 def _pack_target(fs: GameFS, game_dir: Path, drm: str, t: dict, lock: IdLock, taken: Dict[int, Set[int]], F):
     lines = [f"== {drm}"]
-    e = api.active_entry(fs, drm)
+    e = _active(fs, drm)
     m = fs.manifest(e)
     have = {(i.res_type, i.res_id) for i in m.ids}
     scenes = []
@@ -753,7 +765,7 @@ def _pack_target(fs: GameFS, game_dir: Path, drm: str, t: dict, lock: IdLock, ta
         for p in scene.prims:
             if p.mat_id is not None and ("part" not in p.extras or "mesh" not in p.extras):
                 if lookup is None:
-                    lookup = api.material_parts(fs, list(scene.source_drms) + [e.name] + list(t.get("search", [])))
+                    lookup = api.material_parts(fs, list(scene.source_drms) + [e.name] + list(t.get("search", [])), _skip(fs))
                 src_mat = p.mat_id
                 info = lookup.get(src_mat)
                 if info is None:
@@ -775,7 +787,8 @@ def _pack_target(fs: GameFS, game_dir: Path, drm: str, t: dict, lock: IdLock, ta
         # materials the target lacks: carried over from the source DRMs (except our new ones)
         real = [p for p in scene.prims if p.mat_id not in new_ids]
         sub = copy.copy(scene); sub.prims = real
-        extra_slots, carried, missing = api.plan_materials(fs, sub, m, material_ids, sources, keep_face and bool(target.blend), lines)
+        extra_slots, carried, missing = api.plan_materials(fs, sub, m, material_ids, sources, keep_face and bool(target.blend), lines,
+                                                           _skip(fs))
         if missing:
             raise PackError(f"the glTF uses game material(s) {missing} that neither this outfit nor its source outfits have "
                             f"(looked in: {', '.join(short_(d) for d in dict.fromkeys(sources))}). Add the outfit the "
