@@ -3,11 +3,12 @@
 Model header (resource type 12, sub 26), verified on Black Widow bodies:
 
     body 0x00 ptr -> model data (external, type 12)
-         0x08 ptr -> 0x20, 0x10 ptr -> 0x28, 0x18 ptr -> trailing block (internal)
-         0x28 u32 material count N
-         0x30 N x 8-byte material pointers (external, type 10; index = material slot)
-         0x30 + 8N: trailing block (u32 count + u16 global ids, fixed up through reloc slot 6)
-    reloc counts (3, 0, 1 + N, 0, 0, 0, k)
+         0x08 ptr -> 0x20, 0x10 ptr -> material count, 0x18 ptr -> trailing block (internal)
+         0x20 u32 count M, then M x 8-byte external pointers (M is 0 on most bodies, 2 on Hulk's)
+         0x28 + 8M: u32 material count N
+         0x30 + 8M: N x 8-byte material pointers (external, type 10; index = material slot)
+         then the trailing block (u32 count + u16 global ids, fixed up through reloc slot 6)
+    reloc counts (3, 0, 1 + M + N, 0, 0, 0, k)
 
 Adding materials = inserting pointers after the existing ones and shifting everything behind
 them (internal targets, slot-6 offsets).  ``extend_header(payload, ref_size, [])`` reproduces
@@ -55,11 +56,15 @@ def extend_header(payload: bytes, ref_size: int, extra_ids: List[int]) -> bytes:
     if not r.valid:
         raise ValueError("model header reloc table did not validate")
     body = bytearray(payload[ref_size:])
-    n = struct.unpack_from("<I", body, 0x28)[0]
+    count_at = dict(r.internal).get(0x10)              # -> material count, the pointers follow it
+    if count_at is None or count_at + 8 > len(body):
+        raise ValueError("model header has no material list pointer at 0x10; layout not understood")
+    start = count_at + 8
     mats = sorted(r.externals_of(MATERIAL), key=lambda e: e.offset)
-    if [e.offset for e in mats] != [0x30 + 8 * k for k in range(n)]:
-        raise ValueError("model header material pointers are not the expected array at 0x30; layout not understood")
-    split = 0x30 + 8 * n
+    n = len(mats)
+    if struct.unpack_from("<I", body, count_at)[0] != n or [e.offset for e in mats] != [start + 8 * k for k in range(n)]:
+        raise ValueError(f"model header material pointers are not the expected array at {start:#x}; layout not understood")
+    split = start + 8 * n
     add = 8 * len(extra_ids)
     shift = lambda o: o + add if o >= split else o
     internal = [(shift(a), shift(b)) for a, b in r.internal]
@@ -71,7 +76,7 @@ def extend_header(payload: bytes, ref_size: int, extra_ids: List[int]) -> bytes:
     counts = list(r.counts)
     counts[2] = len(external)
     new_body = body[:split] + PLACEHOLDER * len(extra_ids) + body[split:]
-    struct.pack_into("<I", new_body, 0x28, n + len(extra_ids))
+    struct.pack_into("<I", new_body, count_at, n + len(extra_ids))
     return _pack_table(counts, internal, external, others) + bytes(new_body)
 
 
